@@ -17,6 +17,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleAndPermissionSeeder::class,
             SettingSeeder::class,
+            MasterDataSeeder::class,
+            SiswaGuruSeeder::class,
+            KeuanganSeeder::class,
+            JadwalSeeder::class,
         ]);
 
         if (app()->environment('local')) {

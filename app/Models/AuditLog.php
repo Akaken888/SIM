@@ -20,6 +20,33 @@ class AuditLog extends Model
     public const MODEL_LABELS = [
         User::class => 'Pengguna',
         Setting::class => 'Pengaturan',
+        AcademicYear::class => 'Tahun Ajaran',
+        Semester::class => 'Semester',
+        Room::class => 'Ruangan',
+        Subject::class => 'Mata Pelajaran',
+        SchoolClass::class => 'Rombongan Belajar',
+        Employee::class => 'Pegawai',
+        Student::class => 'Siswa',
+        Guardian::class => 'Wali Siswa',
+        ClassMember::class => 'Anggota Rombel',
+        StudentMutation::class => 'Mutasi Siswa',
+        SubjectTeacher::class => 'Pengajar Mapel',
+        StudentAttendance::class => 'Absensi Siswa',
+        TeacherAttendance::class => 'Absensi Guru',
+        TeachingJournal::class => 'Jurnal Mengajar',
+        GradeComponent::class => 'Komponen Nilai',
+        StudentGrade::class => 'Nilai Siswa',
+        ReportCard::class => 'Rapor',
+        ReportCardDetail::class => 'Detail Rapor',
+        FeeType::class => 'Jenis Tagihan',
+        Bill::class => 'Tagihan',
+        Payment::class => 'Pembayaran',
+        TimeSlot::class => 'Jam Pelajaran',
+        Schedule::class => 'Jadwal',
+        CourseMaterial::class => 'Materi Pelajaran',
+        Assignment::class => 'Tugas',
+        Submission::class => 'Pengumpulan Tugas',
+        Announcement::class => 'Pengumuman',
     ];
 
     /**
@@ -69,17 +96,13 @@ class AuditLog extends Model
         ]);
     }
 
-    /**
-     * @return BelongsTo<User, $this>
-     */
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * @return MorphTo<Model, $this>
-     */
+    /** @return MorphTo<Model, $this> */
     public function auditable(): MorphTo
     {
         return $this->morphTo();
