@@ -100,9 +100,24 @@ class BillIndex extends Component
         ]);
 
         $feeType = FeeType::findOrFail($this->generateFeeTypeId);
+        $isMonthly = $feeType->period instanceof FeePeriod
+            ? $feeType->period === FeePeriod::Monthly
+            : $feeType->period === FeePeriod::Monthly->value;
+
+        // Re-validate with correct month requirement now that we know the fee type.
+        $this->validate([
+            'generateFeeTypeId' => ['required', 'exists:fee_types,id'],
+            'generateMonth' => $isMonthly ? ['required', 'integer', 'min:1', 'max:12'] : ['nullable'],
+            'generateYear' => ['required', 'integer', 'min:2020', 'max:2040'],
+        ], [], [
+            'generateFeeTypeId' => 'jenis tagihan',
+            'generateMonth' => 'bulan',
+            'generateYear' => 'tahun',
+        ]);
+
         $academicYear = AcademicYear::active()->firstOrFail();
 
-        $count = $feeType->period === FeePeriod::Monthly
+        $count = $isMonthly
             ? $generator->forMonth($feeType, $academicYear, (int) $this->generateMonth)
             : $generator->forAll($feeType, $academicYear);
 

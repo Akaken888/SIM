@@ -117,7 +117,7 @@ class ReportCardIndex extends Component
             ->paginate(20);
 
         $viewingRc = $this->viewingId
-            ? ReportCard::with(['student', 'details.subject', 'semester', 'schoolClass'])->find($this->viewingId)
+            ? ReportCard::with(['student', 'details.subject', 'semester.academicYear', 'schoolClass.homeroomEmployee'])->find($this->viewingId)
             : null;
 
         return view('livewire.grades.report-card-index', [
