@@ -1,6 +1,12 @@
 *.log
 .DS_Store
 .env
+/.claude
+/.kiro
+.mcp.json
+CLAUDE.md
+AGENTS.md
+boost.json
 .env.backup
 .env.production
 .phpactor.json
