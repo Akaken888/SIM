@@ -19,8 +19,12 @@ class DatabaseSeeder extends Seeder
             SettingSeeder::class,
             MasterDataSeeder::class,
             SiswaGuruSeeder::class,
+            AbsensiSeeder::class,
             KeuanganSeeder::class,
+            TagihanPembayaranSeeder::class,
             JadwalSeeder::class,
+            NilaiSiswaSeeder::class,
+            MateriTugasSeeder::class,
         ]);
 
         if (app()->environment('local')) {
